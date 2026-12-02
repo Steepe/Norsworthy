@@ -18,6 +18,8 @@ $routes->post('contact', 'Site::sendContact');
 $routes->group('admin', static function ($routes) {
     $routes->get('login', 'Admin\\AuthController::login');
     $routes->post('login', 'Admin\\AuthController::attempt');
+    $routes->get('invitation/(:segment)', 'Admin\\InvitationController::show/$1');
+    $routes->post('invitation/(:segment)', 'Admin\\InvitationController::accept/$1');
     $routes->post('logout', 'Admin\\AuthController::logout', ['filter' => 'auth']);
     $routes->get('/', 'Admin\\DashboardController::index', ['filter' => 'auth']);
 
