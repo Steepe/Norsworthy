@@ -28,4 +28,5 @@ $newInquiryCount = $newInquiryCount ?? (new \App\Models\InquiryModel())->where('
 </aside>
 <main class="cms-main"><?php if (session('success')): ?><div class="notice success cms-flash"><?= esc(session('success')) ?></div><?php endif ?><?php if (session('error')): ?><div class="notice error cms-flash"><?= esc(session('error')) ?></div><?php endif ?><?= $this->renderSection('content') ?></main>
 </div>
+<?= $this->include('admin/password_toggle') ?>
 </body></html>
