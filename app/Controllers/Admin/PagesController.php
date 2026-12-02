@@ -35,7 +35,7 @@ class PagesController extends BaseController
         return view('admin/pages/index', compact('items', 'tab', 'counts', 'contentType'));
     }
 
-    public function form(?int $id = null): string
+    public function form(?int $id = null)
     {
         $page = $id ? $this->pages->find($id) : null;
         if ($id && ! $page) {

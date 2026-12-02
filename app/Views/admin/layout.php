@@ -21,9 +21,10 @@ $newInquiryCount = $newInquiryCount ?? (new \App\Models\InquiryModel())->where('
         <p class="cms-nav-label">Inbox</p>
         <a class="<?= $section === 'inquiries' ? 'active' : '' ?>" href="<?= site_url('admin/inquiries') ?>">Enquiries<?php if (($newInquiryCount ?? 0) > 0): ?><span class="nav-count"><?= $newInquiryCount ?></span><?php endif ?></a>
         <p class="cms-nav-label">Site</p>
-        <a class="<?= $section === 'profile' ? 'active' : '' ?>" href="<?= site_url('admin/profile') ?>">Team &amp; permissions</a>
+        <a class="<?= $section === 'profile' ? 'active' : '' ?>" href="<?= site_url('admin/profile') ?>">My account</a>
+        <?php if (session()->get('cms_user_role') === 'super_admin'): ?><a class="<?= $section === 'team' ? 'active' : '' ?>" href="<?= site_url('admin/team') ?>">Team &amp; permissions</a><?php endif ?>
     </nav>
-    <div class="cms-sidebar-bottom"><a class="cms-view-site" href="<?= site_url('/') ?>" target="_blank" rel="noopener">View website ↗</a><a class="cms-user" href="<?= site_url('admin/profile') ?>"><span class="cms-avatar"><?= esc(substr($initials, 0, 2)) ?></span><span><strong><?= esc($name) ?></strong><small>ADMIN</small></span></a><form method="post" action="<?= site_url('admin/logout') ?>"><?= csrf_field() ?><button class="cms-signout">Sign out</button></form></div>
+    <div class="cms-sidebar-bottom"><a class="cms-view-site" href="<?= site_url('/') ?>" target="_blank" rel="noopener">View website ↗</a><a class="cms-user" href="<?= site_url('admin/profile') ?>"><span class="cms-avatar"><?= esc(substr($initials, 0, 2)) ?></span><span><strong><?= esc($name) ?></strong><small><?= esc(strtoupper(str_replace('_', ' ', (string) session()->get('cms_user_role')))) ?></small></span></a><form method="post" action="<?= site_url('admin/logout') ?>"><?= csrf_field() ?><button class="cms-signout">Sign out</button></form></div>
 </aside>
 <main class="cms-main"><?php if (session('success')): ?><div class="notice success cms-flash"><?= esc(session('success')) ?></div><?php endif ?><?php if (session('error')): ?><div class="notice error cms-flash"><?= esc(session('error')) ?></div><?php endif ?><?= $this->renderSection('content') ?></main>
 </div>

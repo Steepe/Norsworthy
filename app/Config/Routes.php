@@ -41,6 +41,10 @@ $routes->group('admin', static function ($routes) {
     $routes->post('inquiries/(:num)/status', 'Admin\\InquiriesController::status/$1', ['filter' => 'auth']);
     $routes->get('profile', 'Admin\\ProfileController::edit', ['filter' => 'auth']);
     $routes->post('profile/password', 'Admin\\ProfileController::password', ['filter' => 'auth']);
+    $routes->get('team', 'Admin\\TeamController::index', ['filter' => 'auth:super_admin']);
+    $routes->post('team/create', 'Admin\\TeamController::create', ['filter' => 'auth:super_admin']);
+    $routes->post('team/(:num)/role', 'Admin\\TeamController::role/$1', ['filter' => 'auth:super_admin']);
+    $routes->post('team/(:num)/remove', 'Admin\\TeamController::remove/$1', ['filter' => 'auth:super_admin']);
 });
 
 // Additional CMS pages can be published at their slug.

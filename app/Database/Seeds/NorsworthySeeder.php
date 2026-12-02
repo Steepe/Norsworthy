@@ -9,13 +9,14 @@ class NorsworthySeeder extends Seeder
     public function run()
     {
         $now = date('Y-m-d H:i:s');
-        $email = getenv('CMS_ADMIN_EMAIL') ?: 'admin@norsworthy.local';
-        if (! $this->db->table('users')->where('email', $email)->countAllResults()) {
+        $email = getenv('CMS_ADMIN_EMAIL');
+        $password = getenv('CMS_ADMIN_PASSWORD');
+        if ($email && $password && strlen($password) >= 12 && ! $this->db->table('users')->where('email', strtolower($email))->countAllResults()) {
             $this->db->table('users')->insert([
                 'name' => 'Site Administrator',
-                'email' => $email,
-                'password_hash' => password_hash(getenv('CMS_ADMIN_PASSWORD') ?: 'ChangeMe123!', PASSWORD_DEFAULT),
-                'role' => 'admin',
+                'email' => strtolower($email),
+                'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+                'role' => 'super_admin',
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
