@@ -26,3 +26,6 @@ writable/session/*
 !writable/logs/index.html
 
 .idea/
+/writable
+/build
+/.claude
