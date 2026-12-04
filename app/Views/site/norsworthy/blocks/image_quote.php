@@ -1,0 +1,1 @@
+<section class="nw-quote" id="<?= esc($block['id'], 'attr') ?>" style="<?= nw_bg($b['image']) ?>" <?= nw_role_img($b['image']) ?>><?php if ($b['quote'] !== ''): ?><p><?= esc($b['quote']) ?></p><?php endif ?></section>

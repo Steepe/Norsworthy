@@ -3,17 +3,13 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
+// Public site: every page is a CMS page drawn from its blocks (slug "home" is the home page).
 $routes->get('/', 'Home::index');
-$routes->get('about', 'Site::page/about');
-$routes->get('services', 'Site::services');
 $routes->get('services/(:segment)', 'Site::service/$1');
-$routes->get('projects', 'Site::projects');
 $routes->get('projects/(:segment)', 'Site::project/$1');
-$routes->get('partnerships', 'Site::partnerships');
-$routes->get('news', 'Site::news');
 $routes->get('news/(:segment)', 'Site::article/$1');
-$routes->get('contact', 'Site::contact');
 $routes->post('contact', 'Site::sendContact');
+$routes->set404Override('App\Controllers\Site::notFound');
 
 $routes->group('admin', static function ($routes) {
     $routes->get('login', 'Admin\\AuthController::login');
@@ -35,6 +31,12 @@ $routes->group('admin', static function ($routes) {
     $routes->post('content/save', 'Admin\\ContentController::save', ['filter' => 'auth']);
     $routes->post('content/(:num)/delete', 'Admin\\ContentController::delete/$1', ['filter' => 'auth']);
 
+    $routes->get('settings', 'Admin\\SettingsController::index', ['filter' => 'auth']);
+    $routes->get('settings/(:segment)', 'Admin\\SettingsController::index/$1', ['filter' => 'auth']);
+    $routes->post('settings/(:segment)', 'Admin\\SettingsController::save/$1', ['filter' => 'auth']);
+    $routes->get('navigation', 'Admin\\NavigationController::index', ['filter' => 'auth']);
+    $routes->post('navigation', 'Admin\\NavigationController::save', ['filter' => 'auth']);
+
     $routes->get('media', 'Admin\\MediaController::index', ['filter' => 'auth']);
     $routes->post('media', 'Admin\\MediaController::upload', ['filter' => 'auth']);
     $routes->post('media/(:num)/delete', 'Admin\\MediaController::delete/$1', ['filter' => 'auth']);
@@ -49,5 +51,5 @@ $routes->group('admin', static function ($routes) {
     $routes->post('team/(:num)/remove', 'Admin\\TeamController::remove/$1', ['filter' => 'auth:super_admin']);
 });
 
-// Additional CMS pages can be published at their slug.
+// Every other address is a CMS page at its slug (about, services, projects, partnerships, news, contact, …).
 $routes->get('(:segment)', 'Site::page/$1');

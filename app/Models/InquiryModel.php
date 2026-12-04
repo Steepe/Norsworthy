@@ -7,6 +7,6 @@ use CodeIgniter\Model;
 class InquiryModel extends Model
 {
     protected $table = 'inquiries';
-    protected $allowedFields = ['name', 'email', 'phone', 'company', 'subject', 'message', 'status', 'ip_address'];
+    protected $allowedFields = ['name', 'email', 'phone', 'company', 'subject', 'routed_to', 'message', 'status', 'ip_address', 'consent_at'];
     protected $useTimestamps = true;
 }

@@ -26,7 +26,7 @@ class MediaController extends BaseController
             'filename' => $file->getClientName(), 'path' => 'uploads/' . $name, 'mime_type' => $file->getMimeType(),
             'alt_text' => trim((string) $this->request->getPost('alt_text')), 'size' => $file->getSize(), 'uploaded_by' => session()->get('cms_user_id'),
         ]);
-        return redirect()->to(site_url('admin/media'))->with('success', 'Image uploaded. Copy its path into a page or content item.');
+        return redirect()->to(site_url('admin/media'))->with('success', 'Image uploaded. It now appears in the image suggestions of every Studio image field.');
     }
 
     public function delete(int $id)

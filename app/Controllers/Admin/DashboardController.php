@@ -15,6 +15,7 @@ class DashboardController extends BaseController
         $inquiries = new InquiryModel();
 
         return view('admin/dashboard', [
+            'homeId' => (new PageModel())->where('slug', 'home')->first()['id'] ?? null,
             'pageCount' => (new PageModel())->countAllResults(),
             'contentCount' => (new ContentModel())->countAllResults(),
             'mediaCount' => (new MediaModel())->countAllResults(),
